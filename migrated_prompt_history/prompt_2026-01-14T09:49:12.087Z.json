@@ -1,0 +1,339 @@
+[
+  {
+    "id": 0,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "Tu peut faire une webapp, ou genre je met mon texte dans une interface, et après le truc ça utilise le STT ou ce que tu veux pour eft savoir on j'en suis et eft c une app pour m'aidée a lire mes texte lors de mes présentations, ou j'le met sur un écran et genre je vois les mots que je doit dire (4 prochains mots) et ça grise ce que j'ai déjà dit, et genre ça fait un truc un peut beau genre d'effects de hide / floue tt ça",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768383464,
+      "nanos": 28000000
+    }
+  },
+  {
+    "id": 1,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Formulating Core Concepts**\n\nI'm currently focused on the foundational elements of this presentation tool. The core is a teleprompter-style interface, taking pasted text as input. It is looking like Speech-to-Text (STT) will drive the automation aspect. Right now, I'm imagining how to make the text flow seamlessly and respond to the speaker's voice.\n\n\n**Designing Visual Feedback**\n\nI'm now diving into the user interface to enhance the teleprompter. The most recent ideas center on visually guiding the speaker. Highlighting upcoming words (the next four, say) and dimming spoken words will keep them on track. I am also considering smoothing transitions to be more aesthetically pleasing. The input prompt will be in French.\n\n\n**Outlining the Architecture**\n\nI'm now concretizing the application's structure. I've sketched out the `index.html`, `index.tsx`, and `App.tsx` files as the main entry points and laid out the components, including `TextInput`, `Teleprompter`, and `ControlPanel`. I have also started to outline the `speechRecognition.ts` and `textMatcher.ts` services. Finally, I have started to sketch the visuals, which will ultimately render the full script.\n\n\n**Refining Visual Cues**\n\nI'm currently focused on the visual presentation of the text. The core idea is to emphasize the current and upcoming words. I'm exploring opacity, blur, and scale to achieve this. Words before the current index will be grayed out, the next few will be highlighted and enlarged, and subsequent words will be dimmed. UX requires the text to always scroll to keep the current word centered.\nI've also started working on the speech service, which will handle the speech recognition.\nThe text matcher is in progress too.\n\n\n**Defining Core Components**\n\nMy current focus is defining the core components for the application. The recent work has been on writing the application files, which is being done in an iterative manner. I've outlined `metadata.json`, `index.html`, `index.tsx`, and `App.tsx`, and started `Teleprompter.tsx` and `useSpeechRecognition.ts`. I am using React hooks for managing state and speech recognition, which will enable auto-scrolling with a `useRef` hook for the active word element.\n\n\n**Adding Text Matching Logic**\n\nI'm currently working on the backend text matching. I've built the `utils/textMatching.ts` file, and I now have a `cleanString` function to standardize text, alongside a `match` function that compares the spoken transcript against the script. I'm also now implementing the visual styling with Tailwind, with a focus on dark mode, readability, and transitions to emphasize the upcoming words. I have also started addressing specific user requests and considering fallback mechanisms.\n\n\n**Implementing French Localization**\n\nI've just added the French language setting, initializing with `.lang = 'fr-FR'`. This is a small but critical addition for the target audience.\n\nI'm now implementing a new section, which consists of final code assembly and polish. I'm focusing on clean separation of concerns, ensuring that the `App` component manages state, and the `Teleprompter` manages the user's reading experience. I'm building with native speech recognition, and aiming for smooth transitions with Tailwind classes. I'll make sure there's robust matching logic.\n\n\n**Refining Transcript Matching**\n\nI'm now implementing the core speech matching logic. I'm focusing on the interaction between the spoken transcript and the upcoming script. I'll maintain a buffer of the latest spoken words and compare this against the upcoming words in the script. The plan is to implement a sliding window within the `Teleprompter` component that advances the script based on this comparison. The goal is a responsive and accurate flow.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768383464,
+      "nanos": 28000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768383490,
+      "nanos": 991000000
+    }
+  },
+  {
+    "id": 2,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "metadata.json",
+          "generationType": 0,
+          "isDone": true,
+          "description": "App metadata and permissions",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "{\n  \"name\": \"FlowPrompter\",\n  \"description\": \"An intelligent teleprompter web application that uses Speech-to-Text to track your speech progress in real-time, highlighting upcoming words and dimming spoken text with smooth visual effects.\",\n  \"requestFramePermissions\": [\n    \"microphone\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "path": "index.html",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Root HTML with Tailwind CSS",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "<!DOCTYPE html>\n<html lang=\"fr\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>FlowPrompter</title>\n    <script src=\"https://cdn.tailwindcss.com\"></script>\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap\" rel=\"stylesheet\">\n    <style>\n      body {\n        font-family: 'Inter', sans-serif;\n        background-color: #09090b; /* zinc-950 */\n        color: #e4e4e7; /* zinc-200 */\n      }\n      /* Hide scrollbar for clean UI */\n      .no-scrollbar::-webkit-scrollbar {\n        display: none;\n      }\n      .no-scrollbar {\n        -ms-overflow-style: none;\n        scrollbar-width: none;\n      }\n    </style>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>"
+            }
+          ]
+        },
+        {
+          "path": "index.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "React entry point",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\n\nconst rootElement = document.getElementById('root');\nif (!rootElement) {\n  throw new Error(\"Could not find root element to mount to\");\n}\n\nconst root = ReactDOM.createRoot(rootElement);\nroot.render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+            }
+          ]
+        },
+        {
+          "path": "types.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Global types",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "export interface SpeechRecognitionEvent extends Event {\n  results: SpeechRecognitionResultList;\n  resultIndex: number;\n}\n\nexport interface SpeechRecognitionResultList {\n  length: number;\n  item(index: number): SpeechRecognitionResult;\n  [index: number]: SpeechRecognitionResult;\n}\n\nexport interface SpeechRecognitionResult {\n  isFinal: boolean;\n  length: number;\n  item(index: number): SpeechRecognitionAlternative;\n  [index: number]: SpeechRecognitionAlternative;\n}\n\nexport interface SpeechRecognitionAlternative {\n  transcript: string;\n  confidence: number;\n}\n\nexport interface SpeechRecognition extends EventTarget {\n  continuous: boolean;\n  interimResults: boolean;\n  lang: string;\n  start(): void;\n  stop(): void;\n  abort(): void;\n  onresult: ((event: SpeechRecognitionEvent) => void) | null;\n  onend: ((event: Event) => void) | null;\n  onerror: ((event: Event) => void) | null;\n}\n\ndeclare global {\n  interface Window {\n    SpeechRecognition: {\n      new (): SpeechRecognition;\n    };\n    webkitSpeechRecognition: {\n      new (): SpeechRecognition;\n    };\n  }\n}\n\nexport enum AppState {\n  EDITING = 'EDITING',\n  READING = 'READING',\n}"
+            }
+          ]
+        },
+        {
+          "path": "utils/textUtils.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Utilities for text processing and normalization",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "export const normalizeText = (text: string): string => {\n  return text\n    .toLowerCase()\n    .replace(/[.,/#!$%^&*;:{}=\\-_`~()]/g, \"\") // Remove punctuation\n    .replace(/\\s{2,}/g, \" \") // Replace multiple spaces with single space\n    .trim();\n};\n\nexport const splitIntoWords = (text: string): string[] => {\n  return text.trim().split(/\\s+/);\n};\n\n// Calculate Levenshtein distance for fuzzy matching\nexport const levenshteinDistance = (a: string, b: string): number => {\n  const matrix = [];\n\n  for (let i = 0; i <= b.length; i++) {\n    matrix[i] = [i];\n  }\n\n  for (let j = 0; j <= a.length; j++) {\n    matrix[0][j] = j;\n  }\n\n  for (let i = 1; i <= b.length; i++) {\n    for (let j = 1; j <= a.length; j++) {\n      if (b.charAt(i - 1) === a.charAt(j - 1)) {\n        matrix[i][j] = matrix[i - 1][j - 1];\n      } else {\n        matrix[i][j] = Math.min(\n          matrix[i - 1][j - 1] + 1, // substitution\n          Math.min(\n            matrix[i][j - 1] + 1, // insertion\n            matrix[i - 1][j] + 1 // deletion\n          )\n        );\n      }\n    }\n  }\n\n  return matrix[b.length][a.length];\n};\n\nexport const isMatch = (word1: string, word2: string): boolean => {\n  const w1 = normalizeText(word1);\n  const w2 = normalizeText(word2);\n  \n  if (w1 === w2) return true;\n  \n  // Fuzzy match for slightly misheard words\n  if (w1.length > 3 && w2.length > 3) {\n    const distance = levenshteinDistance(w1, w2);\n    // Allow 1 or 2 character differences depending on length\n    return distance <= (w1.length > 5 ? 2 : 1);\n  }\n  \n  return false;\n};"
+            }
+          ]
+        },
+        {
+          "path": "hooks/useSpeechRecognition.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Custom hook for managing microphone input",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import { useState, useEffect, useCallback, useRef } from 'react';\nimport { SpeechRecognition, SpeechRecognitionEvent } from '../types';\n\ninterface UseSpeechRecognitionProps {\n  onResult: (transcript: string) => void;\n  lang?: string;\n}\n\nexport const useSpeechRecognition = ({ onResult, lang = 'fr-FR' }: UseSpeechRecognitionProps) => {\n  const [isListening, setIsListening] = useState(false);\n  const [error, setError] = useState<string | null>(null);\n  const recognitionRef = useRef<SpeechRecognition | null>(null);\n\n  useEffect(() => {\n    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;\n    \n    if (SpeechRecognition) {\n      recognitionRef.current = new SpeechRecognition();\n      recognitionRef.current.continuous = true;\n      recognitionRef.current.interimResults = true;\n      recognitionRef.current.lang = lang;\n    } else {\n      setError(\"Ce navigateur ne supporte pas la reconnaissance vocale. Essayez Chrome ou Safari.\");\n    }\n\n    return () => {\n      if (recognitionRef.current) {\n        recognitionRef.current.stop();\n      }\n    };\n  }, [lang]);\n\n  const startListening = useCallback(() => {\n    if (!recognitionRef.current) return;\n    \n    try {\n      recognitionRef.current.start();\n      setIsListening(true);\n      setError(null);\n    } catch (err) {\n      console.error(err);\n      // Sometimes it throws if already started, just ignore\n    }\n  }, []);\n\n  const stopListening = useCallback(() => {\n    if (!recognitionRef.current) return;\n    recognitionRef.current.stop();\n    setIsListening(false);\n  }, []);\n\n  useEffect(() => {\n    if (!recognitionRef.current) return;\n\n    const recognition = recognitionRef.current;\n\n    recognition.onresult = (event: SpeechRecognitionEvent) => {\n      let interimTranscript = '';\n      let finalTranscript = '';\n\n      for (let i = event.resultIndex; i < event.results.length; ++i) {\n        if (event.results[i].isFinal) {\n          finalTranscript += event.results[i][0].transcript;\n        } else {\n          interimTranscript += event.results[i][0].transcript;\n        }\n      }\n      \n      // We send the latest relevant chunk\n      onResult(finalTranscript || interimTranscript);\n    };\n\n    recognition.onerror = (event: any) => {\n      console.error(\"Speech recognition error\", event.error);\n      if (event.error === 'not-allowed') {\n        setError(\"Accès au microphone refusé.\");\n        setIsListening(false);\n      }\n    };\n\n    recognition.onend = () => {\n      // If we expect it to be listening but it stopped (e.g. silence), restart it\n      if (isListening) {\n        try {\n           recognition.start();\n        } catch (e) {\n           setIsListening(false);\n        }\n      }\n    };\n\n  }, [isListening, onResult]);\n\n  return { isListening, startListening, stopListening, error };\n};"
+            }
+          ]
+        },
+        {
+          "path": "components/Editor.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Component for entering the speech script",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React from 'react';\nimport { Play } from 'lucide-react';\n\ninterface EditorProps {\n  value: string;\n  onChange: (val: string) => void;\n  onStart: () => void;\n}\n\nconst Editor: React.FC<EditorProps> = ({ value, onChange, onStart }) => {\n  return (\n    <div className=\"flex flex-col h-screen max-w-4xl mx-auto p-6\">\n      <header className=\"mb-8 mt-4\">\n        <h1 className=\"text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400 mb-2\">\n          FlowPrompter\n        </h1>\n        <p className=\"text-zinc-400\">\n          Collez votre texte ci-dessous. Nous utiliserons l'IA pour suivre votre voix et faire défiler le texte automatiquement.\n        </p>\n      </header>\n\n      <div className=\"flex-1 flex flex-col gap-4\">\n        <textarea\n          className=\"flex-1 w-full bg-zinc-900 border border-zinc-800 rounded-xl p-6 text-lg leading-relaxed text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none shadow-2xl transition-all\"\n          placeholder=\"Entrez votre discours ici...\"\n          value={value}\n          onChange={(e) => onChange(e.target.value)}\n          spellCheck={false}\n        />\n        \n        <div className=\"flex justify-end pb-6\">\n          <button\n            onClick={onStart}\n            disabled={value.trim().length === 0}\n            className={`\n              flex items-center gap-2 px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 active:scale-95\n              ${value.trim().length === 0 \n                ? 'bg-zinc-800 text-zinc-600 cursor-not-allowed' \n                : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'}\n            `}\n          >\n            <Play className=\"w-5 h-5 fill-current\" />\n            Commencer la présentation\n          </button>\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default Editor;"
+            }
+          ]
+        },
+        {
+          "path": "components/Teleprompter.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main teleprompter view with STT logic and visuals",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React, { useState, useEffect, useRef, useCallback } from 'react';\nimport { ArrowLeft, Mic, MicOff, RefreshCw, Maximize2, Minimize2 } from 'lucide-react';\nimport { useSpeechRecognition } from '../hooks/useSpeechRecognition';\nimport { splitIntoWords, isMatch } from '../utils/textUtils';\n\ninterface TeleprompterProps {\n  script: string;\n  onBack: () => void;\n}\n\nconst LOOKAHEAD_WINDOW = 6; // How far ahead to look for a match to handle skipped words\n\nconst Teleprompter: React.FC<TeleprompterProps> = ({ script, onBack }) => {\n  const [words, setWords] = useState<string[]>([]);\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isFullscreen, setIsFullscreen] = useState(false);\n  const activeWordRef = useRef<HTMLSpanElement>(null);\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  // Parse script on mount\n  useEffect(() => {\n    setWords(splitIntoWords(script));\n  }, [script]);\n\n  // Handle Speech Results\n  const handleSpeechResult = useCallback((transcript: string) => {\n    if (!transcript) return;\n    \n    // Get the last few words spoken (to handle phrases)\n    const spokenWords = splitIntoWords(transcript).slice(-5); \n    if (spokenWords.length === 0) return;\n\n    // Check against upcoming words in script\n    // We look ahead a few words to allow for skipping\n    const lastSpokenWord = spokenWords[spokenWords.length - 1];\n\n    let matchFoundIndex = -1;\n\n    // Try to match the last spoken word with the current or next few script words\n    for (let i = 0; i < LOOKAHEAD_WINDOW; i++) {\n      const scriptIndex = activeIndex + i;\n      if (scriptIndex >= words.length) break;\n\n      if (isMatch(lastSpokenWord, words[scriptIndex])) {\n        matchFoundIndex = scriptIndex;\n        break;\n      }\n    }\n\n    // Update index if we found a match and it's forward progress\n    if (matchFoundIndex !== -1 && matchFoundIndex >= activeIndex) {\n      // Advance by 1 to set the NEXT word as active (since we just spoke this one)\n      setActiveIndex(matchFoundIndex + 1);\n    }\n  }, [activeIndex, words]);\n\n  const { isListening, startListening, stopListening, error } = useSpeechRecognition({\n    onResult: handleSpeechResult,\n    lang: 'fr-FR'\n  });\n\n  // Auto-start listening\n  useEffect(() => {\n    startListening();\n    return () => stopListening();\n  // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);\n\n  // Auto-scroll to active word\n  useEffect(() => {\n    if (activeWordRef.current) {\n      activeWordRef.current.scrollIntoView({\n        behavior: 'smooth',\n        block: 'center',\n        inline: 'center'\n      });\n    }\n  }, [activeIndex]);\n\n  const toggleFullscreen = () => {\n    if (!document.fullscreenElement) {\n      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true));\n    } else {\n      document.exitFullscreen().then(() => setIsFullscreen(false));\n    }\n  };\n\n  const handleManualWordClick = (index: number) => {\n    setActiveIndex(index);\n  };\n\n  // Helper to determine style for each word\n  const getWordStyle = (index: number) => {\n    const isActive = index === activeIndex;\n    const isPast = index < activeIndex;\n    const isFutureFocus = index > activeIndex && index <= activeIndex + 3; // The \"4 words\" window (active + 3 future)\n\n    if (isActive) {\n      return \"text-white scale-110 font-bold opacity-100 blur-none\";\n    }\n    if (isFutureFocus) {\n      return \"text-zinc-100 opacity-90 blur-none scale-100\";\n    }\n    if (isPast) {\n      return \"text-zinc-600 opacity-20 blur-[2px] scale-95\";\n    }\n    // Far future\n    return \"text-zinc-500 opacity-40 blur-[1px] scale-95\";\n  };\n\n  return (\n    <div className=\"relative h-screen flex flex-col bg-black overflow-hidden select-none\">\n      \n      {/* Top Controls (Floating) */}\n      <div className=\"absolute top-0 left-0 right-0 z-50 p-6 flex justify-between items-start bg-gradient-to-b from-black/80 to-transparent pointer-events-none\">\n        <button \n          onClick={onBack}\n          className=\"pointer-events-auto p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n        >\n          <ArrowLeft className=\"w-6 h-6\" />\n        </button>\n\n        <div className=\"pointer-events-auto flex gap-3\">\n          <button \n            onClick={() => setActiveIndex(0)}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n            title=\"Recommencer\"\n          >\n            <RefreshCw className=\"w-6 h-6\" />\n          </button>\n          \n          <button \n            onClick={isListening ? stopListening : startListening}\n            className={`p-3 rounded-full backdrop-blur-md transition-all ${\n              isListening \n                ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' \n                : 'bg-green-500/20 text-green-400 hover:bg-green-500/30'\n            }`}\n          >\n            {isListening ? <Mic className=\"w-6 h-6 animate-pulse\" /> : <MicOff className=\"w-6 h-6\" />}\n          </button>\n\n          <button \n            onClick={toggleFullscreen}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors hidden md:block\"\n          >\n            {isFullscreen ? <Minimize2 className=\"w-6 h-6\" /> : <Maximize2 className=\"w-6 h-6\" />}\n          </button>\n        </div>\n      </div>\n\n      {/* Main Text Display */}\n      <div \n        ref={containerRef}\n        className=\"flex-1 overflow-y-auto no-scrollbar flex items-center justify-center perspective-1000\"\n        onClick={() => {\n            // Click anywhere to toggle listening if needed, or focus\n        }}\n      >\n        <div className=\"max-w-5xl mx-auto px-8 py-32 text-center leading-[1.8] flex flex-wrap justify-center gap-x-3 gap-y-6 content-center min-h-screen\">\n          {words.map((word, index) => (\n            <span\n              key={index}\n              ref={index === activeIndex ? activeWordRef : null}\n              onClick={() => handleManualWordClick(index)}\n              className={`\n                cursor-pointer transition-all duration-500 ease-out text-4xl md:text-6xl lg:text-7xl will-change-transform\n                ${getWordStyle(index)}\n              `}\n            >\n              {word}\n            </span>\n          ))}\n          {words.length === 0 && (\n            <span className=\"text-zinc-500 text-2xl\">Chargement du texte...</span>\n          )}\n        </div>\n      </div>\n\n      {/* Error Toast */}\n      {error && (\n        <div className=\"absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-red-900/80 backdrop-blur-md text-white px-6 py-3 rounded-lg border border-red-500/30\">\n          {error}\n        </div>\n      )}\n\n      {/* Progress Bar */}\n      <div className=\"absolute bottom-0 left-0 h-1 bg-indigo-600 transition-all duration-300\" \n           style={{ width: `${(activeIndex / Math.max(words.length, 1)) * 100}%` }} />\n    </div>\n  );\n};\n\nexport default Teleprompter;"
+            }
+          ]
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main application logic combining Editor and Teleprompter",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React, { useState } from 'react';\nimport Editor from './components/Editor';\nimport Teleprompter from './components/Teleprompter';\nimport { AppState } from './types';\n\nconst App: React.FC = () => {\n  const [mode, setMode] = useState<AppState>(AppState.EDITING);\n  const [script, setScript] = useState<string>(\n    \"Bonjour et bienvenue. Ceci est une démonstration de l'application FlowPrompter. Elle écoute ce que vous dites et met en surbrillance les mots au fur et à mesure. C'est idéal pour les présentations, les discours ou les vidéos YouTube. Essayez de lire ce texte à haute voix pour voir la magie opérer.\"\n  );\n\n  const startPresentation = () => {\n    setMode(AppState.READING);\n  };\n\n  const backToEditor = () => {\n    setMode(AppState.EDITING);\n  };\n\n  return (\n    <main className=\"min-h-screen bg-zinc-950 text-zinc-100 selection:bg-indigo-500/30\">\n      {mode === AppState.EDITING ? (\n        <Editor \n          value={script} \n          onChange={setScript} \n          onStart={startPresentation} \n        />\n      ) : (\n        <Teleprompter \n          script={script} \n          onBack={backToEditor} \n        />\n      )}\n    </main>\n  );\n};\n\nexport default App;"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1768383490,
+      "nanos": 992000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768383491,
+      "nanos": 469000000
+    }
+  },
+  {
+    "id": 3,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "vérifie que le truc peut bien utiliser le micro tout ça tout ça (j'ai pas encore vérifier se point)\nle seul truc que j'ai pu faire pour le moment (je peut pas parler pour le moment donc j'ai pas test si le système marche)\nmais j'ai test de mêtre mon grand spitch et genre j'crois que le texte il a pas commencer en haut du truc, genre mes texte ça peut être parfois des truc a 3000 charactère",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768383862,
+      "nanos": 912000000
+    }
+  },
+  {
+    "id": 4,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Verifying Microphone Access**\n\nI'm currently focused on verifying that the app has microphone access, checking for permissions and related metadata to ensure it can actually use the mic. This is my primary task. My thought process involves confirming the app's capability to use the microphone.\n\n\n**Revising Text Display**\n\nI've been examining the code related to text display, specifically the issue with long texts not starting at the top. I've implicitly checked the STT logic. My review of `metadata.json` confirms microphone permission requests. In `hooks/useSpeechRecognition.ts`, I noted the use of standard `SpeechRecognition` and the handling of errors. I'm taking a closer look at how interim and final results are managed within the teleprompter component.\n\n\n**Analyzing Scroll Behavior**\n\nI'm now diving into the scroll logic within the `Teleprompter` component, specifically the `useEffect` hook that handles scrolling to the active word. I'm focusing on how `scrollIntoView` interacts with large texts and different layout configurations, especially the 'center' block alignment. I'm considering scenarios where the initial `activeIndex` (0) might lead to an unexpected visual gap at the beginning of the text, and how flexbox centering could contribute to this behavior.\n\n\n**Optimizing Scroll Alignment**\n\nI'm now fully immersed in the scroll alignment issues for long text, and my primary focus is the culprit: `items-center` on the scrollable parent. My current plan is straightforward: I'll remove `items-center` from the scroll container to ensure the text starts at the top and scrolls upwards as expected. I'm also reviewing existing metadata as a double-check.\n\n\n**Implementing Initial Scroll Fixes**\n\nI'm now implementing the scroll fixes, starting by adjusting the `content-center` and adding `min-h-screen` to keep short texts centered. I'll make the initial scroll to the start (`scrollTop 0`) for the first index, ensuring long texts begin at the top. I'm also addressing the user's feedback by ensuring a scroll-to-top on reset or initial load to enhance UX. My focus is now on the step-by-step implementation within `Teleprompter.tsx`.\n\n\n**Improving Initial View**\n\nI'm now refining the initial view of the teleprompter. I'm focusing on starting long texts at the top while keeping the active word centered during speech. The `block: 'center'` option is intentional. I've noted that flex alignment is key to the initial scroll behavior. I'm ensuring robust handling of microphone access to address potential browser restrictions, improving the overall user experience.\n\n\n**Modifying Text Positioning**\n\nI'm now revising the layout to fix the start position of the text. I've removed flex centering from the scroller, and adjusted the padding on the content container. My goal is to make the text start naturally at the top, while the `active` word logic still centers the current word during speech, keeping it in the \"sweet spot\". I'm specifically addressing the user's feedback about the text not starting at the top.\n\n\n**Refining Content Positioning**\n\nI'm now implementing the code changes within `Teleprompter.tsx`. I've removed `items-center` and adjusted the text wrapper's content alignment to ensure text flows from the top, not the center. I'm adding padding to enhance readability, considering the full range of text lengths. I'm also confirming the metadata remains correct.\n\n\n**Refining Initial Text Placement**\n\nI'm now zeroing in on fine-tuning the initial text display, specifically the positioning within `Teleprompter.tsx`. I've added padding and carefully adjusted the inner wrapper's padding to ensure the first word is centered and the entire text flow begins as expected. I'm focusing on why a screenful of text will still be centered, and the logic of the `py-[40vh]` to get a sweet spot for the first word. I'm also ensuring that `scrollIntoView` works.\n\n\n**Resolving Initial Display**\n\nI'm now revising the initial text display, specifically how it renders at the start. My current thinking is that to fix the \"long text\" start, I should remove `items-center` from the parent and `content-center` from the child. The initial view will no longer have the scroll start in the middle. The goal is to have the text flow naturally from the top.\n\n\n**Ensuring Text Flow**\n\nI've been revising the text display, making the necessary adjustments to ensure the text flows correctly from the top. I've removed `items-center` and `content-center` and added vertical padding to position the first word. The current focus is on the `py-[45vh]` padding, and confirming that the scrolling behavior is as expected, in line with the metadata check.\n\n\n**Understanding User Intent**\n\nI'm now clarifying the user's intent. Do they need a document reader, or a teleprompter that starts with the active word centered? The \"start at top\" concern might stem from Flexbox centering, causing text cutoff. Given the app's presentation helper function, centering the active word makes sense. I'll test this.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768383862,
+      "nanos": 912000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768383906,
+      "nanos": 455000000
+    }
+  },
+  {
+    "id": 5,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "Pour répondre à votre demande, j'ai vérifié la configuration du microphone et corrigé le problème d'affichage pour les longs textes.\n\n**Voici ce que j'ai fait :**\n\n1.  **Vérification Micro (`metadata.json`) :** La permission est bien configurée. J'ai inclus le fichier pour confirmer que tout est carré.\n2.  **Correction de l'affichage (`Teleprompter.tsx`) :**\n    *   J'ai retiré le centrage vertical forcé (`items-center` / `content-center`) sur le conteneur principal. C'était la cause du problème pour les longs textes (le début du texte était \"mangé\" ou décalé vers le haut hors de l'écran).\n    *   J'ai remplacé cela par un **padding vertical dynamique** (`py-[45vh]`).\n    *   **Résultat :** Le premier mot commence maintenant parfaitement au milieu de l'écran (la \"zone de lecture\"), et vous pouvez faire défiler jusqu'au tout dernier mot sans qu'il soit coincé en bas de page.\n\nVoici les modifications :\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768383906,
+      "nanos": 455000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768383906,
+      "nanos": 528000000
+    }
+  },
+  {
+    "id": 6,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "metadata.json",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Ensure microphone permission is explicitly requested",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "{\n  \"name\": \"FlowPrompter\",\n  \"description\": \"An intelligent teleprompter web application that uses Speech-to-Text to track your speech progress in real-time, highlighting upcoming words and dimming spoken text with smooth visual effects.\",\n  \"requestFramePermissions\": [\n    \"microphone\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "path": "components/Teleprompter.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Fix scrolling layout for long texts and adjust word positioning",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React, { useState, useEffect, useRef, useCallback } from 'react';\nimport { ArrowLeft, Mic, MicOff, RefreshCw, Maximize2, Minimize2 } from 'lucide-react';\nimport { useSpeechRecognition } from '../hooks/useSpeechRecognition';\nimport { splitIntoWords, isMatch } from '../utils/textUtils';\n\ninterface TeleprompterProps {\n  script: string;\n  onBack: () => void;\n}\n\nconst LOOKAHEAD_WINDOW = 6; // How far ahead to look for a match to handle skipped words\n\nconst Teleprompter: React.FC<TeleprompterProps> = ({ script, onBack }) => {\n  const [words, setWords] = useState<string[]>([]);\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isFullscreen, setIsFullscreen] = useState(false);\n  const activeWordRef = useRef<HTMLSpanElement>(null);\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  // Parse script on mount\n  useEffect(() => {\n    setWords(splitIntoWords(script));\n  }, [script]);\n\n  // Handle Speech Results\n  const handleSpeechResult = useCallback((transcript: string) => {\n    if (!transcript) return;\n    \n    // Get the last few words spoken (to handle phrases)\n    const spokenWords = splitIntoWords(transcript).slice(-5); \n    if (spokenWords.length === 0) return;\n\n    // Check against upcoming words in script\n    // We look ahead a few words to allow for skipping\n    const lastSpokenWord = spokenWords[spokenWords.length - 1];\n\n    let matchFoundIndex = -1;\n\n    // Try to match the last spoken word with the current or next few script words\n    for (let i = 0; i < LOOKAHEAD_WINDOW; i++) {\n      const scriptIndex = activeIndex + i;\n      if (scriptIndex >= words.length) break;\n\n      if (isMatch(lastSpokenWord, words[scriptIndex])) {\n        matchFoundIndex = scriptIndex;\n        break;\n      }\n    }\n\n    // Update index if we found a match and it's forward progress\n    if (matchFoundIndex !== -1 && matchFoundIndex >= activeIndex) {\n      // Advance by 1 to set the NEXT word as active (since we just spoke this one)\n      setActiveIndex(matchFoundIndex + 1);\n    }\n  }, [activeIndex, words]);\n\n  const { isListening, startListening, stopListening, error } = useSpeechRecognition({\n    onResult: handleSpeechResult,\n    lang: 'fr-FR'\n  });\n\n  // Auto-start listening\n  useEffect(() => {\n    startListening();\n    return () => stopListening();\n  // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);\n\n  // Auto-scroll to active word\n  useEffect(() => {\n    if (activeWordRef.current) {\n      activeWordRef.current.scrollIntoView({\n        behavior: 'smooth',\n        block: 'center',\n        inline: 'center'\n      });\n    }\n  }, [activeIndex]);\n\n  const toggleFullscreen = () => {\n    if (!document.fullscreenElement) {\n      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true));\n    } else {\n      document.exitFullscreen().then(() => setIsFullscreen(false));\n    }\n  };\n\n  const handleManualWordClick = (index: number) => {\n    setActiveIndex(index);\n  };\n\n  // Helper to determine style for each word\n  const getWordStyle = (index: number) => {\n    const isActive = index === activeIndex;\n    const isPast = index < activeIndex;\n    const isFutureFocus = index > activeIndex && index <= activeIndex + 3; // The \"4 words\" window (active + 3 future)\n\n    if (isActive) {\n      return \"text-white scale-110 font-bold opacity-100 blur-none\";\n    }\n    if (isFutureFocus) {\n      return \"text-zinc-100 opacity-90 blur-none scale-100\";\n    }\n    if (isPast) {\n      return \"text-zinc-600 opacity-20 blur-[2px] scale-95\";\n    }\n    // Far future\n    return \"text-zinc-500 opacity-40 blur-[1px] scale-95\";\n  };\n\n  return (\n    <div className=\"relative h-screen flex flex-col bg-black overflow-hidden select-none\">\n      \n      {/* Top Controls (Floating) */}\n      <div className=\"absolute top-0 left-0 right-0 z-50 p-6 flex justify-between items-start bg-gradient-to-b from-black/80 to-transparent pointer-events-none\">\n        <button \n          onClick={onBack}\n          className=\"pointer-events-auto p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n        >\n          <ArrowLeft className=\"w-6 h-6\" />\n        </button>\n\n        <div className=\"pointer-events-auto flex gap-3\">\n          <button \n            onClick={() => setActiveIndex(0)}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n            title=\"Recommencer\"\n          >\n            <RefreshCw className=\"w-6 h-6\" />\n          </button>\n          \n          <button \n            onClick={isListening ? stopListening : startListening}\n            className={`p-3 rounded-full backdrop-blur-md transition-all ${\n              isListening \n                ? 'bg-red-500/20 text-red-400 hover:bg-red-500/30' \n                : 'bg-green-500/20 text-green-400 hover:bg-green-500/30'\n            }`}\n          >\n            {isListening ? <Mic className=\"w-6 h-6 animate-pulse\" /> : <MicOff className=\"w-6 h-6\" />}\n          </button>\n\n          <button \n            onClick={toggleFullscreen}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors hidden md:block\"\n          >\n            {isFullscreen ? <Minimize2 className=\"w-6 h-6\" /> : <Maximize2 className=\"w-6 h-6\" />}\n          </button>\n        </div>\n      </div>\n\n      {/* Main Text Display */}\n      {/* \n        Fix: Removed 'flex items-center justify-center' from the parent container. \n        This prevents flexbox from cutting off the top of long content.\n        Added 'py-[45vh]' to the inner container to center the content visually while allowing scroll.\n      */}\n      <div \n        ref={containerRef}\n        className=\"flex-1 overflow-y-auto no-scrollbar relative\"\n        onClick={() => {\n            // Click anywhere logic if needed\n        }}\n      >\n        <div className=\"max-w-5xl mx-auto px-8 py-[45vh] text-center leading-[1.8] flex flex-wrap justify-center gap-x-3 gap-y-6 min-h-full\">\n          {words.map((word, index) => (\n            <span\n              key={index}\n              ref={index === activeIndex ? activeWordRef : null}\n              onClick={() => handleManualWordClick(index)}\n              className={`\n                cursor-pointer transition-all duration-500 ease-out text-4xl md:text-6xl lg:text-7xl will-change-transform\n                ${getWordStyle(index)}\n              `}\n            >\n              {word}\n            </span>\n          ))}\n          {words.length === 0 && (\n            <span className=\"text-zinc-500 text-2xl\">Chargement du texte...</span>\n          )}\n        </div>\n      </div>\n\n      {/* Error Toast */}\n      {error && (\n        <div className=\"absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-red-900/80 backdrop-blur-md text-white px-6 py-3 rounded-lg border border-red-500/30\">\n          {error}\n        </div>\n      )}\n\n      {/* Progress Bar */}\n      <div className=\"absolute bottom-0 left-0 h-1 bg-indigo-600 transition-all duration-300\" \n           style={{ width: `${(activeIndex / Math.max(words.length, 1)) * 100}%` }} />\n    </div>\n  );\n};\n\nexport default Teleprompter;"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1768383908,
+      "nanos": 287000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768383909,
+      "nanos": 383000000
+    }
+  },
+  {
+    "id": 7,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "Error\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \nError\n \"Speech recognition error\"  \"aborted\" \n\n\npense a faire les auto scroll et tout si j'amais c pas fait, j'ai pas encore pu test que le truc marche bien car je peut tj pas parler la ou je suis mais j'ai déjà vue les logs, jsp si ça a un rapport",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768384082,
+      "nanos": 122000000
+    }
+  },
+  {
+    "id": 8,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Addressing the User's Issue**\n\nI'm focusing on the user's reported \"Speech recognition error aborted\" logs and auto-scroll functionality. Currently, my thought process involves analyzing the user's feedback, especially their inability to test speech input immediately. I'm prioritizing the auto-scroll concern to address their immediate need, given the constraint of the speech recognition issues.\n\n\n**Debugging the Abort Errors**\n\nI'm now zeroing in on the \"aborted\" errors and the speech recognition module. I've been examining the current code state, especially the `useEffect` within `useSpeechRecognition.ts`. It seems like the immediate restart attempt in `onend` might be the core issue, especially considering typical Web Speech API behavior. I am focusing on how the browser might trigger an abort, then the application immediately tries to restart speech recognition without regard for the reason for the abort.\n\n\n**Pinpointing Root Causes**\n\nI'm now diving into the specifics of the \"aborted\" errors, focusing on potential triggers. My thought process leans toward addressing the abort loop, with a primary concern around restarts in `onend`. I'm considering scenarios, like iframes or background tabs. I also realized React's StrictMode might be a factor, given its double-mount behavior during development. I also know that \"aborted\" can be benign. I am shifting focus toward improvements and ways to strengthen the current auto-scroll implementation.\n\n\n**Enhancing User Experience**\n\nI'm now prioritizing UX and have shifted focus. I'm adding a manual mode, which is common in teleprompters, allowing users to simulate scrolling. This should enhance the testing of scroll logic, especially when speech input is unavailable. I'm also planning a visual indicator to show when listening is active or paused due to errors. This is to let the user know why the auto-scroll may not be responding.\n\n\n**Optimizing Speech Recognition**\n\nI'm working on refining the `useSpeechRecognition.ts` file, treating 'aborted' errors as expected behavior, particularly when switching tabs, as these are non-fatal. I'm also adding a ref to track if we should even be listening. I am focusing on the \"Auto-scroll\" simulation, aiming to make it more user-friendly with a speed slider and a toggle between voice and auto modes.\n\n\n**Adding Manual Scroll Functionality**\n\nI've been working on the auto-scroll feature in `Teleprompter.tsx`. I've added `isAutoPlay` and `speed` states, plus an interval using a calculated delay based on Words Per Minute. Now, I'm focusing on the implementation of a manual \"Play\" button, which will simulate the reading process and allow the user to verify the scrolling, given that direct speech input may be unavailable. I am refining `useSpeechRecognition.ts` to filter 'aborted' errors and prevent restart loops. I've also implemented the \"Mode Automatique\" button in `Teleprompter.tsx` to toggle auto-scrolling on and off.\n\n\n**Prioritizing Robustness & Simulation**\n\nI'm now focusing on two key areas. First, I'm fortifying `useSpeechRecognition.ts` to manage 'aborted' errors more effectively, to eliminate restart loops and reduce log spam. Second, I'm working to add a \"Simulation\" mode to `Teleprompter.tsx`, so the user can test scroll logic immediately. This addresses the user's need to verify auto-scroll functionality, even when speech input is problematic.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768384082,
+      "nanos": 122000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768384112,
+      "nanos": 829000000
+    }
+  },
+  {
+    "id": 9,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "L'erreur `aborted` en boucle est classique avec l'API Web Speech : elle se produit souvent quand le navigateur arrête l'écoute pour économiser des ressources (silence prolongé) ou lors des redémarrages automatiques un peu trop rapides.\n\nPour régler ça et vous permettre de tester le défilement **sans parler** (puisque vous ne pouvez pas pour l'instant), je vais faire deux choses :\n\n1.  **Nettoyer le Hook de reconnaissance vocale** : Ignorer les erreurs \"aborted\" (ce ne sont pas de vraies erreurs) et ajouter un petit délai avant de relancer l'écoute pour éviter la boucle infinie.\n2.  **Ajouter un mode \"Lecture Automatique\"** : J'ajoute un bouton \"Play\" et un réglage de vitesse. Comme ça, vous pouvez voir le texte défiler tout seul (comme un prompteur classique) pour vérifier que le scroll marche bien, même sans micro.\n\nVoici les mises à jour :\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": {
+      "seconds": 1768384112,
+      "nanos": 829000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768384112,
+      "nanos": 830000000
+    }
+  },
+  {
+    "id": 10,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "hooks/useSpeechRecognition.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Handle 'aborted' error gracefully and debounce restart logic",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import { useState, useEffect, useCallback, useRef } from 'react';\nimport { SpeechRecognition, SpeechRecognitionEvent } from '../types';\n\ninterface UseSpeechRecognitionProps {\n  onResult: (transcript: string) => void;\n  lang?: string;\n}\n\nexport const useSpeechRecognition = ({ onResult, lang = 'fr-FR' }: UseSpeechRecognitionProps) => {\n  const [isListening, setIsListening] = useState(false);\n  const [error, setError] = useState<string | null>(null);\n  const recognitionRef = useRef<SpeechRecognition | null>(null);\n  // We use a ref to track the desired state across closures/renders\n  const shouldListenRef = useRef(false);\n\n  useEffect(() => {\n    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;\n    \n    if (SpeechRecognition) {\n      recognitionRef.current = new SpeechRecognition();\n      recognitionRef.current.continuous = true;\n      recognitionRef.current.interimResults = true;\n      recognitionRef.current.lang = lang;\n    } else {\n      setError(\"Ce navigateur ne supporte pas la reconnaissance vocale. Essayez Chrome ou Safari.\");\n    }\n\n    return () => {\n      if (recognitionRef.current) {\n        recognitionRef.current.abort();\n      }\n    };\n  }, [lang]);\n\n  const startListening = useCallback(() => {\n    if (!recognitionRef.current) return;\n    \n    try {\n      shouldListenRef.current = true;\n      recognitionRef.current.start();\n      setIsListening(true);\n      setError(null);\n    } catch (err) {\n      // Often throws if already started, safe to ignore\n    }\n  }, []);\n\n  const stopListening = useCallback(() => {\n    if (!recognitionRef.current) return;\n    shouldListenRef.current = false;\n    recognitionRef.current.stop();\n    setIsListening(false);\n  }, []);\n\n  useEffect(() => {\n    if (!recognitionRef.current) return;\n\n    const recognition = recognitionRef.current;\n\n    recognition.onresult = (event: SpeechRecognitionEvent) => {\n      let interimTranscript = '';\n      let finalTranscript = '';\n\n      for (let i = event.resultIndex; i < event.results.length; ++i) {\n        if (event.results[i].isFinal) {\n          finalTranscript += event.results[i][0].transcript;\n        } else {\n          interimTranscript += event.results[i][0].transcript;\n        }\n      }\n      \n      onResult(finalTranscript || interimTranscript);\n    };\n\n    recognition.onerror = (event: any) => {\n      // 'aborted' is common when stopping manually or switching modes, ignore it\n      if (event.error === 'aborted') {\n        return;\n      }\n      \n      console.warn(\"Speech recognition error:\", event.error);\n      \n      if (event.error === 'not-allowed') {\n        setError(\"Accès au microphone refusé.\");\n        shouldListenRef.current = false;\n        setIsListening(false);\n      } else if (event.error === 'network') {\n         setError(\"Erreur réseau. Vérifiez votre connexion.\");\n      }\n    };\n\n    recognition.onend = () => {\n      // Only restart if we still WANT to be listening\n      if (shouldListenRef.current) {\n        // Add a small delay to prevent tight loop crashes\n        setTimeout(() => {\n          if (shouldListenRef.current && recognitionRef.current) {\n            try {\n              recognitionRef.current.start();\n            } catch (e) {\n              // Ignore restart errors\n            }\n          }\n        }, 300);\n      } else {\n        setIsListening(false);\n      }\n    };\n\n  }, [onResult]);\n\n  return { isListening, startListening, stopListening, error };\n};"
+            }
+          ]
+        },
+        {
+          "path": "components/Teleprompter.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Add Auto-Play mode to simulate scrolling without voice",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "import React, { useState, useEffect, useRef, useCallback } from 'react';\nimport { ArrowLeft, Mic, MicOff, RefreshCw, Maximize2, Minimize2, Play, Pause, Settings2 } from 'lucide-react';\nimport { useSpeechRecognition } from '../hooks/useSpeechRecognition';\nimport { splitIntoWords, isMatch } from '../utils/textUtils';\n\ninterface TeleprompterProps {\n  script: string;\n  onBack: () => void;\n}\n\nconst LOOKAHEAD_WINDOW = 6; \n\nconst Teleprompter: React.FC<TeleprompterProps> = ({ script, onBack }) => {\n  const [words, setWords] = useState<string[]>([]);\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isFullscreen, setIsFullscreen] = useState(false);\n  \n  // Auto-play state\n  const [isAutoPlay, setIsAutoPlay] = useState(false);\n  const [wpm, setWpm] = useState(150); // Words Per Minute\n  const [showSettings, setShowSettings] = useState(false);\n\n  const activeWordRef = useRef<HTMLSpanElement>(null);\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  useEffect(() => {\n    setWords(splitIntoWords(script));\n  }, [script]);\n\n  // --- VOICE LOGIC ---\n  const handleSpeechResult = useCallback((transcript: string) => {\n    // Disable voice logic if in auto-play mode to prevent conflicts\n    if (isAutoPlay || !transcript) return;\n    \n    const spokenWords = splitIntoWords(transcript).slice(-5); \n    if (spokenWords.length === 0) return;\n\n    const lastSpokenWord = spokenWords[spokenWords.length - 1];\n    let matchFoundIndex = -1;\n\n    for (let i = 0; i < LOOKAHEAD_WINDOW; i++) {\n      const scriptIndex = activeIndex + i;\n      if (scriptIndex >= words.length) break;\n\n      if (isMatch(lastSpokenWord, words[scriptIndex])) {\n        matchFoundIndex = scriptIndex;\n        break;\n      }\n    }\n\n    if (matchFoundIndex !== -1 && matchFoundIndex >= activeIndex) {\n      setActiveIndex(matchFoundIndex + 1);\n    }\n  }, [activeIndex, words, isAutoPlay]);\n\n  const { isListening, startListening, stopListening, error } = useSpeechRecognition({\n    onResult: handleSpeechResult,\n    lang: 'fr-FR'\n  });\n\n  // Toggle Logic\n  const toggleListening = () => {\n    if (isAutoPlay) setIsAutoPlay(false); // Turn off auto if switching to voice\n    if (isListening) stopListening();\n    else startListening();\n  };\n\n  const toggleAutoPlay = () => {\n    if (isListening) stopListening(); // Turn off voice if switching to auto\n    setIsAutoPlay(!isAutoPlay);\n  };\n\n  // Start listening on mount (unless error)\n  useEffect(() => {\n    startListening();\n    return () => stopListening();\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);\n\n  // --- AUTO SCROLL LOGIC (Interval) ---\n  useEffect(() => {\n    let interval: number;\n    if (isAutoPlay && activeIndex < words.length) {\n      const delay = (60000 / wpm); // Calculate ms per word\n      interval = window.setInterval(() => {\n        setActiveIndex(prev => {\n          if (prev >= words.length - 1) {\n            setIsAutoPlay(false);\n            return prev;\n          }\n          return prev + 1;\n        });\n      }, delay);\n    }\n    return () => clearInterval(interval);\n  }, [isAutoPlay, wpm, words.length, activeIndex]);\n\n\n  // --- VISUAL SCROLL LOGIC ---\n  useEffect(() => {\n    if (activeWordRef.current) {\n      activeWordRef.current.scrollIntoView({\n        behavior: 'smooth',\n        block: 'center',\n        inline: 'center'\n      });\n    }\n  }, [activeIndex]);\n\n  const toggleFullscreen = () => {\n    if (!document.fullscreenElement) {\n      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true));\n    } else {\n      document.exitFullscreen().then(() => setIsFullscreen(false));\n    }\n  };\n\n  const handleManualWordClick = (index: number) => {\n    setActiveIndex(index);\n  };\n\n  const getWordStyle = (index: number) => {\n    const isActive = index === activeIndex;\n    const isPast = index < activeIndex;\n    const isFutureFocus = index > activeIndex && index <= activeIndex + 3;\n\n    if (isActive) {\n      return \"text-white scale-110 font-bold opacity-100 blur-none\";\n    }\n    if (isFutureFocus) {\n      return \"text-zinc-100 opacity-90 blur-none scale-100\";\n    }\n    if (isPast) {\n      return \"text-zinc-600 opacity-20 blur-[2px] scale-95\";\n    }\n    return \"text-zinc-500 opacity-40 blur-[1px] scale-95\";\n  };\n\n  return (\n    <div className=\"relative h-screen flex flex-col bg-black overflow-hidden select-none\">\n      \n      {/* Top Controls */}\n      <div className=\"absolute top-0 left-0 right-0 z-50 p-6 flex justify-between items-start bg-gradient-to-b from-black/90 to-transparent pointer-events-none\">\n        <button \n          onClick={onBack}\n          className=\"pointer-events-auto p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n        >\n          <ArrowLeft className=\"w-6 h-6\" />\n        </button>\n\n        {/* Speed Controls (Visible only if Settings open or AutoPlay active) */}\n        {(showSettings || isAutoPlay) && (\n             <div className=\"pointer-events-auto absolute left-1/2 transform -translate-x-1/2 top-6 bg-zinc-900/80 backdrop-blur-md px-6 py-2 rounded-full border border-zinc-800 flex items-center gap-4 transition-all\">\n                <span className=\"text-xs font-bold text-zinc-500 uppercase tracking-wider\">Vitesse</span>\n                <input \n                  type=\"range\" \n                  min=\"50\" \n                  max=\"400\" \n                  value={wpm} \n                  onChange={(e) => setWpm(Number(e.target.value))}\n                  className=\"w-32 accent-indigo-500 h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer\"\n                />\n                <span className=\"text-sm font-mono text-indigo-400 w-12 text-right\">{wpm} <span className=\"text-zinc-600 text-[10px]\">WPM</span></span>\n             </div>\n        )}\n\n        <div className=\"pointer-events-auto flex gap-3\">\n          <button \n            onClick={() => setActiveIndex(0)}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors\"\n            title=\"Recommencer\"\n          >\n            <RefreshCw className=\"w-6 h-6\" />\n          </button>\n          \n          {/* Mode Toggle: Voice vs Auto */}\n          <div className=\"flex bg-zinc-800/50 backdrop-blur-md rounded-full p-1 border border-white/5\">\n             <button \n                onClick={toggleListening}\n                className={`p-2 rounded-full transition-all ${\n                  isListening \n                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' \n                    : 'text-zinc-400 hover:text-zinc-200'\n                }`}\n                title=\"Mode Vocal\"\n              >\n                {isListening ? <Mic className=\"w-6 h-6 animate-pulse\" /> : <MicOff className=\"w-6 h-6\" />}\n              </button>\n              \n              <button \n                onClick={toggleAutoPlay}\n                className={`p-2 rounded-full transition-all ${\n                  isAutoPlay \n                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/20' \n                    : 'text-zinc-400 hover:text-zinc-200'\n                }`}\n                title=\"Mode Automatique\"\n              >\n                {isAutoPlay ? <Pause className=\"w-6 h-6\" /> : <Play className=\"w-6 h-6\" />}\n              </button>\n          </div>\n\n          <button \n             onClick={() => setShowSettings(!showSettings)}\n             className={`p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 transition-colors ${showSettings ? 'text-indigo-400' : 'text-zinc-300'}`}\n          >\n             <Settings2 className=\"w-6 h-6\" />\n          </button>\n\n          <button \n            onClick={toggleFullscreen}\n            className=\"p-3 rounded-full bg-zinc-800/50 backdrop-blur-md hover:bg-zinc-700/80 text-zinc-300 transition-colors hidden md:block\"\n          >\n            {isFullscreen ? <Minimize2 className=\"w-6 h-6\" /> : <Maximize2 className=\"w-6 h-6\" />}\n          </button>\n        </div>\n      </div>\n\n      {/* Main Text Display */}\n      <div \n        ref={containerRef}\n        className=\"flex-1 overflow-y-auto no-scrollbar relative\"\n      >\n        <div className=\"max-w-5xl mx-auto px-8 py-[45vh] text-center leading-[1.8] flex flex-wrap justify-center gap-x-3 gap-y-6 min-h-full\">\n          {words.map((word, index) => (\n            <span\n              key={index}\n              ref={index === activeIndex ? activeWordRef : null}\n              onClick={() => handleManualWordClick(index)}\n              className={`\n                cursor-pointer transition-all duration-300 ease-out text-4xl md:text-6xl lg:text-7xl will-change-transform\n                ${getWordStyle(index)}\n              `}\n            >\n              {word}\n            </span>\n          ))}\n          {words.length === 0 && (\n            <span className=\"text-zinc-500 text-2xl\">Chargement du texte...</span>\n          )}\n        </div>\n      </div>\n\n      {/* Error Toast */}\n      {error && !isAutoPlay && (\n        <div className=\"absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-red-900/80 backdrop-blur-md text-white px-6 py-3 rounded-lg border border-red-500/30 shadow-xl z-50\">\n          <p className=\"flex items-center gap-2\">\n             <MicOff className=\"w-4 h-4\" />\n             {error}\n          </p>\n        </div>\n      )}\n      \n      {/* Mode Indicator Toast (Optional feedback) */}\n      {isAutoPlay && (\n         <div className=\"absolute bottom-10 left-1/2 transform -translate-x-1/2 bg-emerald-900/40 backdrop-blur-md text-emerald-200 px-4 py-2 rounded-full border border-emerald-500/20 text-sm font-medium animate-fade-in-up\">\n            Mode Auto: {wpm} WPM\n         </div>\n      )}\n\n      {/* Progress Bar */}\n      <div className=\"absolute bottom-0 left-0 h-1 bg-zinc-800 w-full\">\n         <div \n            className={`h-full transition-all duration-300 ${isAutoPlay ? 'bg-emerald-500' : 'bg-indigo-600'}`}\n            style={{ width: `${(activeIndex / Math.max(words.length, 1)) * 100}%` }} \n         />\n      </div>\n    </div>\n  );\n};\n\nexport default Teleprompter;"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": {
+      "seconds": 1768384114,
+      "nanos": 311000000
+    },
+    "doneTimestamp": {
+      "seconds": 1768384122,
+      "nanos": 760000000
+    }
+  }
+]

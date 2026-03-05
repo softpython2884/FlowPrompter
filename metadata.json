@@ -1,0 +1,7 @@
+{
+  "name": "FlowPrompter",
+  "description": "An intelligent teleprompter web application that uses Speech-to-Text to track your speech progress in real-time, highlighting upcoming words and dimming spoken text with smooth visual effects.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

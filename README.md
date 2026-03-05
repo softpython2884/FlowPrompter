@@ -1,11 +1,41 @@
-<div align="center">
+# FlowPrompter
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+FlowPrompter est une application de téléprompteur intelligente qui utilise la reconnaissance vocale pour suivre votre discours en temps réel. Elle met en surbrillance les mots à venir et estompe le texte déjà prononcé avec des effets visuels fluides.
 
-  <h1>Built with AI Studio</h2>
+## Fonctionnalités
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Éditeur de script** : Rédigez ou collez votre texte facilement.
+- **Mode Téléprompteur** :
+  - Suivi vocal en temps réel (Speech-to-Text).
+  - Mise en surbrillance automatique.
+  - Défilement fluide.
+- **Interface sombre** : Optimisée pour la lecture et réduire la fatigue oculaire.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Installation et Utilisation
 
-</div>
+1. Clonez ce dépôt (pour usage personnel uniquement).
+2. Installez les dépendances :
+   ```bash
+   npm install
+   ```
+3. Lancez le serveur de développement :
+   ```bash
+   npm run dev
+   ```
+4. Ouvrez votre navigateur sur `http://localhost:3000`.
+
+## Technologies
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Web Speech API
+
+## Licence
+
+Ce projet est sous une licence personnalisée.
+- **Autorisé** : Utilisation personnelle, modification pour usage privé.
+- **Interdit** : Redistribution, republication, appropriation du code, usage commercial sans permission explicite.
+
+Voir le fichier [LICENSE](LICENSE) pour plus de détails.
